@@ -24,57 +24,60 @@ h1,h2,h3{line-height:1.25;text-wrap:balance;margin:0 0 .4em}button{font-family:i
 <body>
 
 <style>
-#wala{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 90% at 50% 20%,#4a1530 0%,#22091a 55%,#12040d 100%);color:#fbeef3;font-family:Amiri,serif;text-align:center;overflow:hidden;transition:opacity .9s ease,visibility .9s}
+#wala{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:var(--g);color:#fff;text-align:center;overflow:hidden;transition:opacity .6s ease,visibility .6s}
 #wala.bye{opacity:0;visibility:hidden}
-#wala .env{position:relative;width:min(300px,78vw);aspect-ratio:3/2;cursor:pointer;border:0;padding:0;background:linear-gradient(160deg,#f6e3ea,#e9c7d4);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);transition:transform .8s ease,opacity .8s ease;animation:wfloat 3s ease-in-out infinite}
-#wala .env::before{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(to bottom right,transparent 49.5%,rgba(120,30,70,.18) 50%,transparent 50.5%),linear-gradient(to bottom left,transparent 49.5%,rgba(120,30,70,.18) 50%,transparent 50.5%)}
-#wala .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9435f,#8e1131);display:grid;place-items:center;font-size:28px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-#wala .to{position:absolute;bottom:10px;left:0;right:0;color:#7a2448;font-size:20px;font-weight:700}
-#wala .hint{margin-top:22px;font-size:17px;opacity:.75;letter-spacing:.5px}
-#wala .env:focus-visible{outline:3px solid #f2a7bf;outline-offset:6px}
-#wala .note{position:absolute;inset:0;display:grid;place-items:center;padding:28px;opacity:0;pointer-events:none;transition:opacity 1.1s ease .5s}
-#wala.open .note{opacity:1;pointer-events:auto}
-#wala.open .front{opacity:0;transform:scale(.85) translateY(-30px);pointer-events:none}
-#wala .front{transition:opacity .8s,transform .8s}
-#wala .name{font-size:clamp(54px,14vw,92px);line-height:1;color:#ffd6e3;text-shadow:0 0 28px rgba(255,120,170,.45);margin:0 0 14px}
-#wala .msg{font-size:clamp(21px,5.2vw,27px);line-height:2;max-width:440px;margin:0 auto}
-#wala .kiss{font-size:42px;margin:10px 0 4px;display:inline-block;animation:wbeat 1.4s ease-in-out infinite}
-#wala .go{margin-top:20px;font-family:Amiri,serif;font-size:20px;color:#3a0c20;background:linear-gradient(135deg,#ffd6e3,#f29ab6);border:0;border-radius:999px;padding:10px 32px;cursor:pointer;box-shadow:0 8px 24px rgba(242,154,182,.35)}
-#wala .h{position:absolute;bottom:-40px;font-size:22px;opacity:0;animation:wrise linear infinite;pointer-events:none}
-@keyframes wfloat{50%{transform:translateY(-8px) rotate(-1deg)}}
-@keyframes wbeat{0%,100%{transform:scale(1)}25%{transform:scale(1.18)}45%{transform:scale(1)}60%{transform:scale(1.1)}}
-@keyframes wrise{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:.85}100%{transform:translateY(-110vh) scale(1.2);opacity:0}}
+#wala .front,#wala .note{transition:opacity .5s,transform .5s}
+#wala.open .front{opacity:0;transform:scale(.8);pointer-events:none}
+#wala .note{position:absolute;inset:0;display:grid;place-items:center;padding:20px;opacity:0;transform:translateY(30px);pointer-events:none}
+#wala.open .note{opacity:1;transform:none;pointer-events:auto;transition-delay:.3s}
+#wala .mas{width:120px;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 0 rgba(0,0,0,.12))}
+#wala .env{display:block;margin:18px auto 0;width:min(290px,80vw);border:0;cursor:pointer;background:#fff;color:var(--gd);border-radius:20px;padding:22px 16px;font:800 26px "Baloo Bhaijaan 2",sans-serif;box-shadow:0 7px 0 var(--gd);transition:transform .1s}
+#wala .env small{display:block;font-size:16px;font-weight:600;color:#777;margin-top:4px}
+#wala .env:active{transform:translateY(5px);box-shadow:0 2px 0 var(--gd)}
+#wala .env:focus-visible,#wala .go:focus-visible{outline:4px solid #fff;outline-offset:4px}
+#wala .hint{margin-top:16px;font-weight:700;opacity:.9}
+#wala .card{position:relative;z-index:1;background:#fff;color:#3c3c3c;border-radius:24px;padding:24px 22px 22px;max-width:420px;width:100%;box-shadow:0 8px 0 var(--gd)}
+#wala .card .mas{width:96px;margin-top:-70px}
+#wala .card h2{color:var(--g);font-size:34px;margin:4px 0 6px}
+#wala .card p{font-size:20px;line-height:1.9;margin:0 0 6px}
+#wala .sig{font-weight:800;color:var(--b);font-size:19px;margin-top:8px}
+#wala .go{margin-top:16px;width:100%;border:0;border-radius:16px;padding:14px;cursor:pointer;background:var(--g);color:#fff;font:800 21px "Baloo Bhaijaan 2",sans-serif;box-shadow:0 5px 0 var(--gd)}
+#wala .go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--gd)}
+#wala .s{position:absolute;top:-40px;font-size:24px;pointer-events:none;animation:wfall linear forwards}
+@keyframes wfall{to{transform:translateY(115vh) rotate(360deg)}}
 </style>
-<div id="wala" role="dialog" aria-label="رسالة إلى وله" hidden>
+<div id="wala" role="dialog" aria-label="رسالة من المعلمة أم رهام إلى وله" hidden>
   <div class="front">
-    <button class="env" id="walaEnv" aria-label="افتحي الرسالة"><span class="seal">❤️</span><span class="to">إلى وَلَه</span></button>
-    <div class="hint">اضغطي على الظرف 🤍</div>
+    <svg class="mas" viewBox="0 0 100 110" aria-hidden="true"><path d="M50 58 C30 30 8 34 10 14 C30 10 48 26 50 50Z" fill="#d7ffb8"/><path d="M50 58 C70 26 94 32 92 10 C70 6 52 24 50 50Z" fill="#fff"/><rect x="22" y="56" width="56" height="46" rx="22" fill="#ff9600"/><rect x="22" y="56" width="56" height="16" rx="8" fill="#e08600"/><circle cx="39" cy="80" r="7" fill="#fff"/><circle cx="61" cy="80" r="7" fill="#fff"/><circle cx="40" cy="81" r="3.5" fill="#3c3c3c"/><circle cx="62" cy="81" r="3.5" fill="#3c3c3c"/><path d="M43 91 Q50 97 57 91" stroke="#3c3c3c" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <button class="env" id="walaEnv">✉️ رسالة لـ وَلَه<small>من معلمتك أم رهام</small></button>
+    <div class="hint">اضغطي على الرسالة 👆</div>
   </div>
   <div class="note">
-    <div>
-      <h1 class="name">وَلَه</h1>
-      <p class="msg">سامحيني يا روحي إذا تأخرت عليك…<br>هذا الموقع سويته لك أنتِ بس،<br>عشان تذاكرين وأنتِ مبتسمة.</p>
-      <div class="kiss">💋</div>
-      <div><button class="go" id="walaGo">يلا نبدأ ❤️</button></div>
+    <div class="card">
+      <svg class="mas" viewBox="0 0 100 110" aria-hidden="true"><path d="M50 58 C30 30 8 34 10 14 C30 10 48 26 50 50Z" fill="#58cc02"/><path d="M50 58 C70 26 94 32 92 10 C70 6 52 24 50 50Z" fill="#46a302"/><rect x="22" y="56" width="56" height="46" rx="22" fill="#ff9600"/><rect x="22" y="56" width="56" height="16" rx="8" fill="#e08600"/><circle cx="39" cy="80" r="7" fill="#fff"/><circle cx="61" cy="80" r="7" fill="#fff"/><circle cx="40" cy="81" r="3.5" fill="#3c3c3c"/><circle cx="62" cy="81" r="3.5" fill="#3c3c3c"/><path d="M40 89 Q50 100 60 89" stroke="#3c3c3c" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <h2>أهلاً وَلَه! 🌱</h2>
+      <p>آسفة يا روحي إذا تأخرت عليك 💚</p>
+      <p>جهّزت لك هذا الموقع عشان تتعلمين التخريج خطوة خطوة، بالدروس والأسئلة والنقاط.</p>
+      <p>أنا واثقة إنك بتبدعين، بالتوفيق يا شاطرة ⭐</p>
+      <div class="sig">معلمتك: أم رهام</div>
+      <button class="go" id="walaGo">يلا نبدأ!</button>
     </div>
   </div>
 </div>
 <script>
 (function(){
-  var K='wala_intro_seen_v1',w=document.getElementById('wala');
+  var K='wala_intro_seen_v2',w=document.getElementById('wala');
   try{if(localStorage.getItem(K))return w.remove()}catch(e){}
   w.hidden=false;
-  var hearts=['❤️','🤍','💗','💕'];
-  function heart(){var s=document.createElement('span');s.className='h';s.textContent=hearts[Math.random()*hearts.length|0];s.style.left=Math.random()*100+'%';s.style.animationDuration=(6+Math.random()*6)+'s';s.style.fontSize=(16+Math.random()*20)+'px';w.appendChild(s);setTimeout(function(){s.remove()},12500)}
-  for(var i=0;i<10;i++)setTimeout(heart,i*400);
-  var t=setInterval(heart,900);
+  var em=['⭐','🌱','💚','👑','✨'];
+  function drop(){var s=document.createElement('span');s.className='s';s.textContent=em[Math.random()*em.length|0];s.style.left=Math.random()*100+'%';s.style.animationDuration=(2.5+Math.random()*2.5)+'s';w.appendChild(s);setTimeout(function(){s.remove()},5200)}
   document.getElementById('walaEnv').onclick=function(){
     w.classList.add('open');
     try{localStorage.setItem(K,'1')}catch(e){}
-    for(var i=0;i<14;i++)setTimeout(heart,i*120);
-    setTimeout(function(){document.getElementById('walaGo').focus()},1200);
+    for(var i=0;i<30;i++)setTimeout(drop,i*70);
+    setTimeout(function(){document.getElementById('walaGo').focus()},900);
   };
-  document.getElementById('walaGo').onclick=function(){w.classList.add('bye');clearInterval(t);setTimeout(function(){w.remove()},1000)};
+  document.getElementById('walaGo').onclick=function(){w.classList.add('bye');setTimeout(function(){w.remove()},700)};
 })();
 </script>
 
