@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التخريج من الصفر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: لعبة تعليمية مرحة، صديقة تشرح ببساطة
+   IDEA: مسار دروس متعرّج مثل تطبيقات تعلّم اللغات، كل درس دائرة تنفتح
+   PICTURE: المسار نفسه + نبتة صغيرة (شخصية أصلية) + شجرة إسناد تفاعلية
+   COLOUR and TYPE: أخضر فاقع، أزرق سماوي، برتقالي، بنفسجي، أحمر للقلوب؛ Baloo Bhaijaan 2 المدوّر + أميري للنصوص
+   LAYOUT: شريط علوي (حماس، نقاط، قلوب) ← المسار ← شاشة درس كاملة بزر «تحقق» في الأسفل */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131f24);--soft:light-dark(#f7f7f7,#1b2b32);--ink:light-dark(#3c3c3c,#f1f7fb);--mute:light-dark(#777,#9fb3bd);--line:light-dark(#e5e5e5,#37464f);--g:#58cc02;--gd:#46a302;--gs:light-dark(#d7ffb8,#1f3a12);--b:#1cb0f6;--bd:#1899d6;--bs:light-dark(#ddf4ff,#12334a);--o:#ff9600;--od:#e08600;--os:light-dark(#fff1d6,#40300e);--r:#ff4b4b;--rd:#ea2b2b;--rs:light-dark(#ffdfe0,#4a1d1f);--p:#ce82ff;--pd:#a568cc;--ps:light-dark(#f4e3ff,#33224a);--y:#ffc800}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;text-wrap:balance;margin:0 0 .4em}button{font-family:inherit}
+.ar{font-family:Amiri,serif;font-size:20px;line-height:2.1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hud{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+.hud .in{max-width:640px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-weight:800;font-size:19px}
+.hud span{display:flex;align-items:center;gap:4px}
+.hero{max-width:640px;margin:0 auto;padding:18px 16px 4px;display:flex;gap:14px;align-items:center}
+.bub{position:relative;border:2px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:700;flex:1}
+.bub::before{content:"";position:absolute;right:-9px;top:24px;width:14px;height:14px;background:var(--bg);border-right:2px solid var(--line);border-top:2px solid var(--line);transform:rotate(45deg)}
+.mascot{width:86px;flex:none;animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+</style>
+<div class="hud"><div class="in"><span title="أيام متتالية">🔥 <b id="streak">٠</b></span><span title="نقاط">⭐ <b id="xp">٠</b></span><span title="دروس مكتملة">👑 <b id="crowns">٠</b></span></div></div>
+
+<div class="hero">
+<svg class="mascot" viewBox="0 0 100 110" aria-hidden="true"><ellipse cx="50" cy="104" rx="26" ry="5" fill="#000" opacity=".12"/><path d="M50 58 C30 30 8 34 10 14 C30 10 48 26 50 50Z" fill="#58cc02"/><path d="M50 58 C70 26 94 32 92 10 C70 6 52 24 50 50Z" fill="#46a302"/><rect x="22" y="56" width="56" height="46" rx="22" fill="#ff9600"/><rect x="22" y="56" width="56" height="16" rx="8" fill="#e08600"/><circle cx="39" cy="80" r="7" fill="#fff"/><circle cx="61" cy="80" r="7" fill="#fff"/><circle cx="40" cy="81" r="3.5" fill="#3c3c3c"/><circle cx="62" cy="81" r="3.5" fill="#3c3c3c"/><path d="M43 91 Q50 97 57 91" stroke="#3c3c3c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="31" cy="90" r="3.5" fill="#ff4b4b" opacity=".4"/><circle cx="69" cy="90" r="3.5" fill="#ff4b4b" opacity=".4"/></svg>
+<div class="bub" id="hello">هلا! أنا «سَنَد» 🌱 بنتعلّم التخريج خطوة خطوة. اضغطي على أول دائرة وابدئي.</div>
+</div>
+
+<style>
+.unitb{max-width:640px;margin:18px auto 6px;padding:0 16px}
+.unitb div{border-radius:16px;padding:12px 18px;color:#fff;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.unitb small{display:block;font-weight:500;opacity:.95;font-size:15px}
+.path{max-width:640px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:20px;padding:16px 0}
+.node{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;cursor:pointer;color:var(--ink);font-weight:800;font-size:16px}
+.node i{display:grid;place-items:center;width:78px;height:72px;border-radius:50%;font-style:normal;font-size:32px;color:#fff;background:var(--c);box-shadow:0 7px 0 var(--cd);transition:transform .1s}
+.node:active i{transform:translateY(5px);box-shadow:0 2px 0 var(--cd)}
+.node.done i{background:var(--y);box-shadow:0 7px 0 #e0a800}
+.node .lbl{max-width:150px;text-align:center;line-height:1.3}
+.node:focus-visible i{outline:4px solid var(--b);outline-offset:4px}
+.next i{animation:pulse 1.6s infinite}@keyframes pulse{50%{box-shadow:0 7px 0 var(--cd),0 0 0 10px color-mix(in srgb,var(--c) 25%,transparent)}}
+.extra{max-width:640px;margin:10px auto 40px;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+</style>
+<main id="map"></main>
+<div class="extra"><button class="btn blue" id="openCards">📇 بطاقات المراجعة</button><button class="btn purple" id="openModels">📝 نماذج الأجوبة</button></div>
+<p style="text-align:center;color:var(--mute);font-size:15px;margin-bottom:30px">مبني على اختبارَي مقرر التخريج (نسختا حديث ابن أبي أوفى وحديث أبي بكر)</p>
+
+<style>
+.btn{min-height:50px;padding:8px 18px;border-radius:16px;border:0;font-size:18px;font-weight:800;color:#fff;background:var(--g);box-shadow:0 5px 0 var(--gd);cursor:pointer;width:100%}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--gd)}
+.btn.blue{background:var(--b);box-shadow:0 5px 0 var(--bd)}.btn.purple{background:var(--p);box-shadow:0 5px 0 var(--pd)}.btn.red{background:var(--r);box-shadow:0 5px 0 var(--rd)}
+.btn.ghost{background:var(--bg);color:var(--b);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn:disabled{background:var(--line);color:var(--mute);box-shadow:0 5px 0 color-mix(in srgb,var(--line) 70%,#000);cursor:default}
+.btn:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.ov{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column}
+.ov.on{display:flex}
+.ovh{display:flex;align-items:center;gap:14px;padding:12px 16px;max-width:680px;width:100%;margin:0 auto}
+.x{background:none;border:0;font-size:28px;color:var(--mute);cursor:pointer;width:44px;height:44px}
+.pb{flex:1;height:18px;border-radius:10px;background:var(--line);overflow:hidden}.pb i{display:block;height:100%;width:0;background:var(--g);border-radius:10px;transition:width .35s;box-shadow:inset 0 -5px 0 rgba(0,0,0,.08)}
+.hearts{font-weight:800;color:var(--r);white-space:nowrap}
+.ovb{flex:1;overflow-y:auto;padding:8px 16px 24px}
+.ovb .in{max-width:640px;margin:0 auto}
+.ovf{border-top:2px solid var(--line);padding:14px 16px max(14px,env(safe-area-inset-bottom));transition:background .2s}
+.ovf .in{max-width:640px;margin:0 auto}
+.ovf.ok{background:var(--gs);border-color:transparent}.ovf.no{background:var(--rs);border-color:transparent}
+.fbt{font-weight:800;font-size:21px;margin-bottom:2px}.ovf.ok .fbt{color:var(--gd)}.ovf.no .fbt{color:var(--rd)}
+.fbw{font-size:16px;margin-bottom:10px}
+</style>
+<div class="ov" id="lesson" role="dialog" aria-modal="true">
+<div class="ovh"><button class="x" id="close" aria-label="إغلاق">✕</button><div class="pb"><i id="lp"></i></div><span class="hearts" id="hearts">❤️ ٥</span></div>
+<div class="ovb"><div class="in" id="body"></div></div>
+<div class="ovf" id="foot"><div class="in"><div id="fb"></div><button class="btn" id="go">متابعة</button></div></div>
+</div>
+
+<style>
+.card{border:2px solid var(--line);border-radius:22px;padding:18px;margin:6px 0 14px}
+.qt{font-size:22px;font-weight:800;margin:6px 0 14px}
+.tip{border-radius:16px;padding:12px 14px;margin:10px 0;background:var(--gs)}.tip.o{background:var(--os)}.tip.b{background:var(--bs)}.tip.p{background:var(--ps)}.tip.r{background:var(--rs)}
+.tip b:first-child{display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.two>div{border-radius:16px;padding:12px 14px;border:2px solid var(--line)}
+.steps{padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:8px 48px 8px 0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:8px;width:36px;height:36px;border-radius:12px;background:var(--b);color:#fff;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 0 var(--bd)}
+.k{border-radius:6px;padding:1px 4px}.k1{background:var(--ps)}.k2{background:var(--bs)}.k3{background:var(--gs)}.k4{background:var(--os);font-weight:700}.k5{border-bottom:3px solid var(--g)}.k6{background:var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.legend span{font-size:14px;font-weight:700}
+.model{background:var(--soft);border-radius:16px;padding:12px 14px;font-size:17px;line-height:2;margin:8px 0}
+.slot{border-radius:7px;padding:0 5px;font-weight:800}
+.big{font-size:22px;font-weight:800;text-align:center;margin:8px 0}
+.emoji{font-size:64px;text-align:center;line-height:1.2}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{border-bottom:1px solid var(--line);padding:7px 5px;text-align:start;vertical-align:top}th{color:var(--b)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:start;min-height:56px;padding:10px 14px;border-radius:16px;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);background:var(--bg);color:var(--ink);font-size:17px;font-weight:700;cursor:pointer}
+.opt em{flex:none;font-style:normal;width:30px;height:30px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:var(--mute)}
+.opt.sel{border-color:var(--b);background:var(--bs);box-shadow:0 4px 0 var(--b)}.opt.sel em{border-color:var(--b);color:var(--b)}
+.opt.good{border-color:var(--g);background:var(--gs);box-shadow:0 4px 0 var(--g)}.opt.bad{border-color:var(--r);background:var(--rs);box-shadow:0 4px 0 var(--r)}
+.opt:focus-visible,.tile:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--b);text-align:center;color:var(--b);padding:0 6px}
+.ansline{min-height:64px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;margin-bottom:16px;align-content:flex-start}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{min-height:46px;padding:6px 14px;border-radius:14px;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);background:var(--bg);color:var(--ink);font-size:17px;font-weight:700;cursor:pointer}
+.tile.used{visibility:hidden}
+.fig{background:var(--soft);border-radius:18px;padding:4px;margin:8px 0}.fig svg{display:block;width:100%;height:auto;direction:ltr}
+.tnode{cursor:pointer}
+.say{font-weight:800;color:var(--gd);min-height:3em;margin:6px 0}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.conf{position:fixed;top:-20px;width:10px;height:16px;border-radius:3px;z-index:30;animation:fall 2.2s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+details.fc{border:2px solid var(--line);box-shadow:0 4px 0 var(--line);border-radius:18px;margin-bottom:12px}
+details.fc summary{cursor:pointer;padding:12px 14px;font-weight:800;list-style:none;min-height:44px}
+details.fc summary::after{content:" 👆";color:var(--mute)}details.fc[open] summary::after{content:""}
+details.fc[open]{border-color:var(--g);box-shadow:0 4px 0 var(--g)}details.fc>div{padding:0 14px 14px}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ===== شجرتا الإسناد ===== */
+const T={
+B:{n:[["a","أبو بكر الصديق",240,28,"s",null,0],["b","عبد الله بن عمرو",240,86,"",'a',1],["c","أبو الخير",240,144,"",'b',1],["d","يزيد بن أبي حبيب",240,202,"m",'c',1],["e","الليث بن سعد",320,266,"",'d',1],["f","عبد الله بن يوسف",420,330,"",'e',1],["g","البخاري ٦٣٣٤",420,432,"c",'f',1],["h","قتيبة",320,330,"",'e',2],["i","الترمذي ٣٥٣١",320,432,"c",'h',2],["j","محمد بن رمح",225,330,"",'e',2],["k","ابن ماجه ٣٨٣٥",225,432,"c",'j',2],["l","عمرو بن الحارث",90,266,"",'d',3],["m","عبد الله بن وهب",90,330,"",'l',3],["o","أبو الطاهر",90,380,"",'m',3],["p","مسلم ٢٧٠٥",90,432,"c",'o',3]],
+ say:["الخطوة ١: الصحابي فوق: أبو بكر الصديق رضي الله عنه.","الخطوة ٢: سند البخاري نزولاً: عبد الله بن عمرو ← أبو الخير ← يزيد ← الليث ← عبد الله بن يوسف ← البخاري.","الخطوة ٣: الترمذي وابن ماجه نفس الطريق إلى الليث، ثم يتفرّعان: قتيبة، ومحمد بن رمح.","الخطوة ٤: مسلم يشترك إلى يزيد بن أبي حبيب ثم يتفرّع: عمرو بن الحارث ← ابن وهب ← أبو الطاهر ← مسلم.","الخطوة ٥: كل الأغصان التقت عند يزيد بن أبي حبيب ← هذا المدار ★"]},
+A:{n:[["a","عبد الله بن أبي أوفى",240,28,"s",null,0],["b","إسماعيل بن أبي خالد",290,100,"m",'a',1],["c","سفيان",432,180,"",'b',1],["d","قتيبة بن سعيد",432,260,"",'c',1],["e","البخاري ٧٤٨٥",432,432,"c",'d',1],["f","خالد بن عبد الله",342,180,"",'b',2],["g","سعيد بن منصور",342,260,"",'f',2],["h","مسلم ١٧٤٢",342,432,"c",'g',2],["i","يزيد بن هارون",252,180,"",'b',2],["j","أحمد بن منيع",252,260,"",'i',2],["k","الترمذي ١٦٧٨",252,432,"c",'j',2],["l","يعلى بن عبيد",162,180,"",'b',2],["m","ابن نمير",162,260,"",'l',2],["o","ابن ماجه ٢٧٩٦",162,432,"c",'m',2],["p","سالم أبو النضر",66,100,"",'a',3],["q","موسى بن عقبة",66,180,"",'p',3],["r","أبو إسحاق الفزاري",66,260,"",'q',3],["s","محبوب بن موسى",66,340,"",'r',3],["t","أبو داود ٢٦٣١",66,432,"c",'s',3]],
+ say:["الخطوة ١: الصحابي فوق: عبد الله بن أبي أوفى رضي الله عنه.","الخطوة ٢: البخاري: قتيبة ← سفيان ← إسماعيل بن أبي خالد ← ابن أبي أوفى.","الخطوة ٣: مسلم والترمذي وابن ماجه كلهم عن إسماعيل، فنفرّع منه: خالد، يزيد بن هارون، يعلى بن عبيد.","الخطوة ٤: أبو داود طريق مختلف: سالم أبو النضر عن ابن أبي أوفى مباشرة (كتب إليه).","الخطوة ٥: إسماعيل مدار لأربعة طرق ★، والمدار العام هو الصحابي لأن أبا داود ما مرّ بإسماعيل."]}
+};
+function drawTree(svg,key,st,o={}){
+ const t=T[key],by=Object.fromEntries(t.n.map(n=>[n[0],n])),vis=t.n.filter(n=>n[6]<=st),star=o.star??st>=4;
+ const fill=n=>o.mark&&o.mark[n[0]]?o.mark[n[0]]:n[4]==='s'?'var(--os)':n[4]==='m'&&star?'var(--o)':n[4]==='c'?'var(--g)':o.sel===n[0]?'var(--bs)':'var(--bg)';
+ const tc=n=>(o.mark&&o.mark[n[0]])||n[4]==='c'||(n[4]==='m'&&star)?'#fff':'var(--ink)';
+ let e='',b='';
+ vis.forEach(n=>{if(n[5]){const p=by[n[5]];e+=`<path d="M${p[2]} ${p[3]+14}V${(p[3]+n[3])/2}H${n[2]}V${n[3]-14}" fill="none" stroke="var(--gd)" stroke-width="2.4" marker-end="url(#ar${key})"/>`}});
+ vis.forEach(n=>{const w=Math.max(64,n[1].length*6+16),sk=o.sel===n[0]?'var(--b)':n[4]==='m'&&star?'var(--od)':'var(--gd)';
+  b+=`<g class="${o.click?'tnode':''}" data-id="${n[0]}" ${o.click?'tabindex="0" role="button"':''}><rect x="${n[2]-w/2}" y="${n[3]-15}" width="${w}" height="30" rx="10" fill="${fill(n)}" stroke="${sk}" stroke-width="${o.sel===n[0]?3.5:2}"/><text x="${n[2]}" y="${n[3]+5}" text-anchor="middle" font-family="Baloo Bhaijaan 2,sans-serif" font-size="12.5" font-weight="700" fill="${tc(n)}">${n[1]}${n[4]==='m'&&star?' ★':''}</text></g>`});
+ if(star){const m=t.n.find(n=>n[4]==='m');b+=`<text x="${m[2]-(m[1].length*6+16)/2-6}" y="${m[3]+5}" text-anchor="end" font-family="Baloo Bhaijaan 2" font-size="13" font-weight="800" fill="var(--od)">المدار →</text>`}
+ svg.innerHTML=`<defs><marker id="ar${key}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--gd)"/></marker></defs>${e}${b}`;
+}
+
+/* ===== النماذج ===== */
+const MB=`أخرجه البخاري في صحيحه، كتاب الدعوات، باب الدعاء في الصلاة (٨/١٩٧، ح٦٣٣٤) من طريق عبد الله بن يوسف، عن الليث بن سعد، ومسلم في صحيحه، كتاب الذكر والدعاء، باب استحباب خفض الصوت بالذكر (٨/٧٤، ح٢٧٠٥) من طريق عبد الله بن وهب، عن عمرو بن الحارث، والترمذي في جامعه، أبواب الدعوات (٥/٥٤٣، ح٣٥٣١) من طريق قتيبة، عن الليث، وابن ماجه في سننه، كتاب الدعاء، باب دعاء رسول الله ﷺ (٥/١٠، ح٣٨٣٥) من طريق محمد بن رمح، عن الليث، كلاهما (الليث، وعمرو بن الحارث) عن يزيد بن أبي حبيب، عن أبي الخير مرثد بن عبد الله اليزني، عن عبد الله بن عمرو، عن أبي بكر الصديق رضي الله عنه، به. وزاد مسلم: «وفي بيتي». وقال الترمذي: «هذا حديث حسن صحيح غريب».`;
+const MA=`أخرجه البخاري في صحيحه، كتاب التوحيد، باب قول الله تعالى ﴿أنزله بعلمه والملائكة يشهدون﴾ (٩/٣٨٣، ح٧٤٨٥) من طريق سفيان، ومسلم في صحيحه، كتاب الجهاد والسير، باب استحباب الدعاء بالنصر عند لقاء العدو (٥/١٤٣، ح١٧٤٢) من طريق خالد بن عبد الله، والترمذي في جامعه، أبواب الجهاد، باب ما جاء في الدعاء عند القتال (٤/١٩٥، ح١٦٧٨) من طريق يزيد بن هارون، وابن ماجه في سننه، كتاب الجهاد، باب القتال في سبيل الله (٤/٨٠، ح٢٧٩٦) من طريق يعلى بن عبيد، أربعتهم (سفيان، وخالد، ويزيد، ويعلى) عن إسماعيل بن أبي خالد، عن عبد الله بن أبي أوفى رضي الله عنه، به. ولفظ البخاري مختصر: «وزلزل بهم».<br>وأخرجه أبو داود في سننه، كتاب الجهاد، باب في كراهية تمني لقاء العدو (٤/٢٦٩، ح٢٦٣١) من طريق موسى بن عقبة، عن سالم أبي النضر، عن عبد الله بن أبي أوفى، بنحوه مطوّلاً.<br>وقال الترمذي: «هذا حديث حسن صحيح».`;
+
+/* ===== الدروس =====  أنواع الأسئلة: mc اختيار، fill فراغ، order ترتيب، tree اضغطي على الشجرة */
+const U=[
+{n:"الوحدة ١: الأساسيات",s:"وش التخريج؟ وكيف أقرأ الورقة؟",c:"#58cc02",d:"#46a302"},
+{n:"الوحدة ٢: الشجرة والمدار",s:"نرسم الأسانيد ونلقى نقطة الالتقاء",c:"#1cb0f6",d:"#1899d6"},
+{n:"الوحدة ٣: الصياغة والترتيب",s:"نكتب الجواب كامل مثل المحترفين",c:"#ff9600",d:"#e08600"},
+{n:"الوحدة ٤: الأسئلة النظرية",s:"كل اختيارات ومقارنات الاختبار",c:"#ce82ff",d:"#a568cc"}];
+const L=[
+{u:0,i:"🌱",t:"وش التخريج؟",cards:[
+`<div class="emoji">🏠</div><p class="big">التخريج = عنوان بيت الحديث</p><p>تدلّين على مكان الحديث في الكتب اللي رَوَته <b>بإسنادها</b>، وتبيّنين بالضبط وين: الكتاب ← الباب ← رقم الحديث ← الجزء والصفحة.</p><div class="tip"><b>تعريفه:</b>عزو الحديث إلى مصادره <b>الأصلية</b>، مع بيان مكانه فيها.</div>`,
+`<div class="two"><div style="border-color:var(--g)"><h3>🌳 المصادر الأصلية</h3>تروي الحديث <b>بسند المؤلف نفسه</b> (حدثنا فلان…).<br>البخاري، مسلم، السنن الأربع، <b>المسانيد</b> مثل مسند أحمد.<br>نقول: <b>أخرجه / رواه</b>.</div><div style="border-color:var(--o)"><h3>🍃 المصادر الفرعية</h3>تنقل الحديث <b>بلا سند خاص</b>، أو تجمعه من غيرها.<br><b>الشروح</b> (فتح الباري)، <b>الزوائد</b> (مجمع الزوائد)، <b>الأطراف</b> (تحفة الأشراف)، <b>الجوامع</b> (جامع الأصول).<br>نقول: <b>ذكره / عزاه</b>.</div></div><div class="tip o"><b>قاعدة ذهبية ⭐</b>الأصل في التخريج يكون من المصادر <b>الأصلية</b>. والفرعية مجرد دليل يوصلك لها.</div>`,
+`<p class="big">ليش نتعلّم التخريج؟ 🎯</p><ul><li><b>الهدف:</b> تيسير الوصول للحديث في مصادره.</li><li><b>معرفة درجة الحديث:</b> مثلاً من خلال وجوده في الصحيحين.</li><li><b>فقه الحديث:</b> من خلال <b>تبويبات المحدّثين</b> (اسم الباب يبيّن فهم المحدّث للحديث).</li><li><b>تقوية الحديث الضعيف:</b> بجمع الشواهد والمتابعات.</li></ul>`],
+qs:[{t:"mc",q:"«أخرجه» و«رواه» نستعملها لمّا نعزو إلى…",a:["المصادر الأصلية","المصادر الفرعية","كلاهما"],c:0,w:"لأن الأصلية هي اللي روت الحديث بسندها."},
+{t:"mc",q:"«فتح الباري» لابن حجر يُعدّ مصدراً…",a:["أصلياً","فرعياً","متأخراً"],c:1,w:"شرح للبخاري ما يروي بسند خاص، فهو فرعي."},
+{t:"fill",q:"يُقصد بعلم التخريج: عزو الحديث لمصادره ___",a:["الأصلية","الفرعية","القديمة"],c:0,w:"التخريج = العزو للمصادر الأصلية."},
+{t:"mc",q:"«مسند أحمد» من المصادر…",a:["الأصلية","الفرعية","المتأخرة"],c:0,w:"المسانيد تروي بأسانيد مؤلفيها، فهي أصلية."},
+{t:"mc",q:"الهدف من دراسة علم التخريج:",a:["جمع عدد أكبر من الأسانيد","تيسير الوصول للحديث","الرسم الشجري للأسانيد"],c:1,w:"الهدف الأساسي تيسير الوصول للحديث في مصادره."}]},
+{u:0,i:"🔍",t:"أقرأ الورقة الطويلة",cards:[
+`<p>كل حديث في الورقة = <b>٦ قطع</b> بس. شوفيها ملوّنة:</p><div class="legend"><span class="k k1">١ الرقم</span><span class="k k2">٢ شيخ المصنّف</span><span class="k k3">٣ السلسلة</span><span class="k k4">٤ الصحابي</span><span class="k k5">٥ المتن</span><span class="k k6">٦ سطر المرجع</span></div><p class="ar" style="background:var(--soft);border-radius:14px;padding:10px 12px"><span class="k k1">[٦٣٣٤]</span> حدثنا <span class="k k2">عبدُ الله بنُ يوسف</span>، أخبرنا <span class="k k3">الليثُ</span>، قال: حدّثني <span class="k k3">يزيدُ بنُ أبي حبيب</span>، عن <span class="k k3">أبي الخير</span>، عن <span class="k k3">عبدِ الله بن عمرو</span>، عن <span class="k k4">أبي بكرٍ الصدّيق</span> أنه قال للنبي ﷺ: <span class="k5">علّمني دعاءً أدعو به في صلاتي…</span><br><span class="k k6" style="font-family:inherit;font-size:15px">ج٨ – ص١٩٧ – كتاب صحيح البخاري – باب الدعاء في الصلاة</span></p>`,
+`<ol class="steps"><li>ابدئي من أول <b>«حدثنا»</b>: الاسم اللي بعدها = <b>شيخ المصنّف</b>.</li><li>هذي الكلمات كلها <b>أسهم ⬅️</b>: حدثنا، أخبرنا، حدّثني، عن، سمعتُ، أنه سمع، كتب إليه. اكتبي الاسم بعدها وكمّلي.</li><li>وقّفي عند <b>«قال رسول الله ﷺ»</b>: آخر اسم قبلها = <b>الصحابي</b>.</li><li><b>المصنّف</b> والجزء والصفحة والكتاب والباب: من <b>السطر اللي تحت الحديث</b>.</li><li>تجاهلي الحشو: «قال»، «رضي الله عنه»، «وكان كاتباً له»… هذي مو رواة.</li></ol><div class="tip o"><b>⚠️ انتبهي</b>مسلم أحياناً يختصر: «ثم ذكر بمثل حديث الليث» يعني نفس المتن تقريباً.</div>`],
+qs:[{t:"mc",q:"«حدثنا قتيبة، حدثنا الليث، عن يزيد…» عند الترمذي. من شيخ الترمذي؟",a:["الليث","قتيبة","يزيد"],c:1,w:"أول اسم بعد «حدثنا» هو شيخ المصنّف."},
+{t:"mc",q:"«…عن عبد الله بن عمرو، عن أبي بكر الصديق أنه قال للنبي ﷺ» — من الصحابي صاحب الحديث؟",a:["عبد الله بن عمرو","أبو بكر الصديق","أبو الخير"],c:1,w:"آخر اسم قبل النبي ﷺ = الصحابي."},
+{t:"mc",q:"من وين أعرف الجزء والصفحة والباب؟",a:["من أول السند","من المتن","من سطر المرجع تحت الحديث"],c:2,w:"السطر اللي تحت كل حديث فيه: ج – ص – كتاب – باب."},
+{t:"order",q:"رتّبي سند البخاري من شيخه إلى الصحابي:",items:["عبد الله بن يوسف","الليث","يزيد بن أبي حبيب","أبو الخير","عبد الله بن عمرو","أبو بكر"],w:"كل «حدثنا/عن» سهم ينقلك للاسم اللي بعده."},
+{t:"mc",q:"«كتب إليه عبد الله بن أبي أوفى» — هل «كتب إليه» تعتبر سهماً في السند؟",a:["نعم، مثل حدثنا","لا، تُحذف"],c:0,w:"الكتابة طريقة رواية، فهي اتصال في السند."}]},
+{u:1,i:"🌳",t:"التشجير",cards:[
+`<p class="big">الشجرة بالمقلوب 🙃</p><p style="text-align:center"><b>الصحابي فوق</b> (الجذر) — <b>المصنّفون تحت</b> (الأغصان)</p><ol class="steps"><li>اكتبي الصحابي أعلى الورقة في المنتصف.</li><li>أول حديث: اقرئي سنده من الصحابي <b>نزولاً</b>، واكتبي الأسماء تحت بعض بأسهم ↓ حتى المصنّف.</li><li>الحديث الثاني: انزلي من الصحابي، أي اسم <b>موجود</b>؟ امشي عليه ولا تكرّرينه. أول اسم <b>جديد</b>؟ هنا يتفرّع غصن.</li><li>آخر كل غصن: اسم المصنّف في مربع مع رقم الحديث.</li></ol>`,
+`<p><b>جرّبي بنفسك:</b> اضغطي «التالي» وشوفي الشجرة تنمو 🌱</p><div class="row" style="margin-bottom:6px"><button class="btn" data-tk="B" style="padding:4px">حديث أبي بكر</button><button class="btn ghost" data-tk="A" style="padding:4px">حديث ابن أبي أوفى</button></div><div class="fig"><svg class="grow" viewBox="0 0 480 470" role="img" aria-label="شجرة الإسناد"></svg></div><p class="say" aria-live="polite"></p><div class="row"><button class="btn blue" data-gn>التالي ⬅</button><button class="btn ghost" data-gr>من البداية</button></div>`],
+qs:[{t:"mc",q:"وين أكتب الصحابي في التشجير؟",a:["أسفل الشجرة","أعلى الشجرة","بجانب المصنّف"],c:1,w:"الصحابي أصل الإسناد، فيكون فوق."},
+{t:"mc",q:"لقيت اسم مكتوب من قبل وأنا أرسم سنداً جديداً…",a:["أكتبه مرة ثانية","أمشي عليه ولا أكرره","أحذفه"],c:1,w:"الراوي يُكتب مرة واحدة، والتفرّع من أول اسم جديد."},
+{t:"tree",k:"B",q:"في شجرة حديث أبي بكر: اضغطي على الراوي اللي تفرّع منه البخاري والترمذي وابن ماجه",c:"e",w:"الليث بن سعد يروي عنه: عبد الله بن يوسف، وقتيبة، ومحمد بن رمح."},
+{t:"tree",k:"A",q:"في شجرة ابن أبي أوفى: اضغطي على شيخ أبي داود في السند",c:"s",w:"أبو داود قال: حدثنا أبو صالح محبوب بن موسى."}]},
+{u:1,i:"🎯",t:"المدار",cards:[
+`<div class="emoji">🚇</div><p class="big">المدار = محطة كل الخطوط</p><p>هو الراوي اللي <b>تلتقي عنده كل الأسانيد</b>. كل الطرق (البخاري، مسلم، الترمذي…) تمرّ فيه.</p><ol class="steps"><li>ارسمي الشجرة.</li><li>ابدئي من <b>تحت</b> (المصنّفين) واطلعي فوق.</li><li>أول اسم تتجمّع فيه <b>كل</b> الأغصان = المدار ★</li><li>لو طريق واحد ما يمر فيه، المدار يطلع أعلى (ممكن يكون الصحابي نفسه).</li></ol>`,
+`<div class="two"><div style="border-color:var(--g)"><h3>حديث أبي بكر</h3>الليث (٣ طرق) + عمرو بن الحارث (مسلم) كلاهما عن <b>يزيد بن أبي حبيب</b>.<br>⬅ <b>المدار: يزيد بن أبي حبيب ★</b></div><div style="border-color:var(--o)"><h3>حديث ابن أبي أوفى</h3>٤ طرق عن <b>إسماعيل بن أبي خالد</b>، لكن <b>أبو داود</b> جاء عن <b>سالم أبي النضر</b>!<br>⬅ <b>المدار العام: الصحابي</b>، ومدار أكثر الطرق: إسماعيل.</div></div><div class="tip r"><b>⚠️ تصحيح مهم</b>في الحل القديم وُضع سالم أبو النضر تحت إسماعيل، والصحيح أنه يروي عن ابن أبي أوفى مباشرة. لو سألتك الدكتورة: «طريق أبي داود مستقل عن إسماعيل، فالمدار العام الصحابي، وإسماعيل مدار لأربعة طرق».</div>`],
+qs:[{t:"tree",k:"B",q:"اضغطي على مدار حديث أبي بكر",c:"d",w:"كل الطرق الأربعة تلتقي عند يزيد بن أبي حبيب."},
+{t:"tree",k:"A",q:"اضغطي على الراوي اللي يدور عليه أربعة طرق (البخاري، مسلم، الترمذي، ابن ماجه)",c:"b",w:"إسماعيل بن أبي خالد."},
+{t:"mc",q:"ليش الليث بن سعد مو مدار حديث أبي بكر؟",a:["لأنه ضعيف","لأن طريق مسلم ما يمر فيه","لأنه صحابي"],c:1,w:"مسلم رواه من طريق عمرو بن الحارث، فالالتقاء الكامل عند يزيد."},
+{t:"mc",q:"طريق أبي داود في حديث ابن أبي أوفى يمر بـ:",a:["إسماعيل بن أبي خالد","سالم أبي النضر","سفيان"],c:1,w:"موسى بن عقبة عن سالم أبي النضر عن ابن أبي أوفى."}]},
+{u:2,i:"✍️",t:"صياغة التخريج",cards:[
+`<p class="big">القالب السحري 🪄</p><p class="model"><b>أخرجه</b> <span class="slot k2">المصنّف</span> في <span class="slot k3">كتابه</span>، كتاب <span class="slot k3">…</span>، باب <span class="slot k3">…</span> <span class="slot k1">(ج/ص، ح رقم)</span> <b>من طريق</b> <span class="slot k4">التلميذ اللي فوق المدار</span>، … <b>كلّهم عن</b> <span class="slot k4">المدار</span>، عن … عن <span class="slot k4">الصحابي</span>، <b>به</b>.</p><ol class="steps"><li>رتّبي المصادر أولاً.</li><li>لكل مصدر: اسمه + كتابه + الكتاب والباب + (ج/ص، ح) + <b>من طريق</b> فلان.</li><li>اجمعيهم: كلاهما / ثلاثتهم / أربعتهم + أسماءهم بين قوسين + <b>عن المدار</b> وكمّلي للصحابي.</li><li>اختمي بـ <b>به</b> أو <b>بنحوه</b>…، ثم الزيادات، ثم <b>حكم الترمذي</b>.</li></ol>`,
+`<p class="big">قاموس الكلمات 📖</p><table><tr><th>الكلمة</th><th>معناها</th></tr><tr><td><b>به</b></td><td>بنفس باقي السند والمتن.</td></tr><tr><td><b>بلفظه</b></td><td>نفس الكلمات حرفياً.</td></tr><tr><td><b>بمثله</b></td><td>مثله تماماً تقريباً.</td></tr><tr><td><b>بنحوه</b></td><td>نفس المعنى بألفاظ مختلفة.</td></tr><tr><td><b>مطوّلاً / مختصراً</b></td><td>فيه زيادة / أقصر من لفظنا.</td></tr><tr><td><b>كلاهما، ثلاثتهم…</b></td><td>نجمع الرواة اللي التقوا عند المدار.</td></tr></table>`,
+`<p class="big">نموذج: حديث أبي بكر ✅</p><p class="model">${MB}</p>`,
+`<p class="big">نموذج: حديث ابن أبي أوفى ✅</p><p class="model">${MA}</p><div class="tip b"><b>ليش أبو داود لحاله؟</b>لأنه ما يمر بإسماعيل، فنفرده بجملة «وأخرجه…» بعد المجموعة.</div>`],
+qs:[{t:"fill",q:"أخرجه البخاري… من طريق الليث، ومسلم… من طريق عمرو بن الحارث، ___ (الليث، وعمرو) عن يزيد بن أبي حبيب",a:["كلاهما","ثلاثتهم","أربعتهم"],c:0,w:"راويان ← كلاهما."},
+{t:"fill",q:"…عن عبد الله بن عمرو، عن أبي بكر الصديق رضي الله عنه، ___ .",a:["به","قال","حدثنا"],c:0,w:"«به» = بنفس السند الباقي والمتن."},
+{t:"mc",q:"روى مسلم الحديث بألفاظ مختلفة لكن المعنى واحد، أقول:",a:["بلفظه","بنحوه","به"],c:1,w:"بنحوه = نفس المعنى بألفاظ مختلفة."},
+{t:"mc",q:"بعد «من طريق» أكتب غالباً…",a:["الصحابي","الراوي اللي يروي عن المدار في هذا الغصن","المصنّف"],c:1,w:"ثم أقول: كلهم عن المدار."},
+{t:"order",q:"رتّبي أجزاء جملة التخريج:",items:["أخرجه البخاري","في صحيحه","كتاب الدعوات، باب الدعاء في الصلاة","(٨/١٩٧، ح٦٣٣٤)","من طريق الليث"],w:"المصنّف ← كتابه ← الكتاب والباب ← الموضع ← من طريق."},
+{t:"mc",q:"وين أضع قول الترمذي «حديث حسن صحيح»؟",a:["قبل التخريج","عقب التخريج من المصدر أو بعد اختلاف الألفاظ","ما أكتبه أبداً"],c:1,w:"مكان أقوال الأئمة: عقب التخريج مباشرة أو بعد ذكر اختلاف الألفاظ."}]},
+{u:2,i:"📚",t:"ترتيب المصادر",cards:[
+`<p class="big">طريقتان للعلماء 📚</p><div class="two"><div style="border-color:var(--g)"><h3>١) حسب المنزلة ⭐</h3><b>البخاري ← مسلم ← أبو داود ← الترمذي ← النسائي ← ابن ماجه</b> ← ثم المسانيد وغيرها.<br>استعمليها في الاختبار.</div><div style="border-color:var(--b)"><h3>٢) حسب الوفيات</h3>الأقدم وفاة أولاً:<br>البخاري ٢٥٦ ← مسلم ٢٦١ ← ابن ماجه ٢٧٣ ← أبو داود ٢٧٥ ← الترمذي ٢٧٩ ← النسائي ٣٠٣هـ</div></div><div class="tip p"><b>أنشودة الحفظ 🎵</b>«بخاري مسلم… داود ترمذي… نسائي ماجه»</div>`],
+qs:[{t:"order",q:"رتّبي حسب المنزلة:",items:["البخاري","مسلم","أبو داود","الترمذي","النسائي","ابن ماجه"],w:"الصحيحان ثم السنن الأربع."},
+{t:"order",q:"رتّبي حسب الوفيات (الأقدم أولاً):",items:["البخاري","مسلم","ابن ماجه","أبو داود","الترمذي","النسائي"],w:"٢٥٦، ٢٦١، ٢٧٣، ٢٧٥، ٢٧٩، ٣٠٣هـ."},
+{t:"mc",q:"ما الطرق التي سلكها العلماء في ترتيب المصادر؟",a:["حسب المنزلة، وحسب الوفيات","حسب الحروف فقط","حسب عدد الأحاديث"],c:0,w:"المنزلة والأصحية، أو التاريخ (الوفيات)."},
+{t:"order",q:"رتّبي مصادر حديث ابن أبي أوفى ترتيباً علمياً:",items:["البخاري","مسلم","أبو داود","الترمذي","ابن ماجه"],w:"ما فيه نسائي هنا، فننتقل لابن ماجه."}]},
+{u:3,i:"🏷️",t:"كتب التخريج",cards:[
+`<p class="big">بطاقات الكتب 🏷️</p><table><tr><th>الكتاب</th><th>المؤلف</th><th>الموضوع</th></tr><tr><td>نصب الراية</td><td><b>الزيلعي</b></td><td>تخريج أحاديث «الهداية» — فقه <b>الأحناف</b></td></tr><tr><td>البدر المنير</td><td><b>ابن الملقّن</b></td><td>تخريج أحاديث «الشرح الكبير» للرافعي — فقه <b>الشافعية</b></td></tr><tr><td>نتائج الأفكار</td><td><b>ابن حجر</b></td><td>تخريج أحاديث «الأذكار» للنووي (تطبيقي)</td></tr><tr><td>التأصيل لأصول التخريج</td><td><b>بكر أبو زيد</b></td><td>قواعد وأصول علم التخريج والجرح والتعديل (نظري تأصيلي)</td></tr></table><div class="tip o"><b>حيلة 🧠</b>«الزيلعي = زي الأحناف»، «الملقّن = الشافعي».</div>`],
+qs:[{t:"mc",q:"«نصب الراية في تخريج أحاديث الهداية» مؤلفه:",a:["ابن حجر","الزيلعي","ابن الملقن"],c:1,w:"الزيلعي، وهو في فقه الأحناف."},
+{t:"mc",q:"«البدر المنير» في فقه:",a:["الحنابلة","الشافعية","الأحناف"],c:1,w:"ابن الملقن خرّج أحاديث الرافعي الشافعي."},
+{t:"mc",q:"«البدر المنير» مؤلفه:",a:["الزيلعي","ابن حجر","ابن الملقن"],c:2,w:"ابن الملقّن."},
+{t:"mc",q:"«نصب الراية» في فقه:",a:["الأحناف","المالكية","الشافعية"],c:0,w:"الهداية كتاب حنفي."},
+{t:"mc",q:"مؤلف «نتائج الأفكار»:",a:["ابن حجر العسقلاني","بكر أبو زيد","الخطابي"],c:0,w:"خرّج فيه أحاديث الأذكار للنووي."},
+{t:"mc",q:"«التأصيل لأصول التخريج» موضوعه:",a:["تخريج أحاديث كتاب فقهي","تأصيل قواعد علم التخريج","شرح البخاري"],c:1,w:"كتاب نظري تأصيلي للشيخ بكر أبو زيد."}]},
+{u:3,i:"🧠",t:"أسئلة المقال",cards:[
+`<p class="big">مقارنة الكتابين ⚖️</p><table><tr><th></th><th>نتائج الأفكار</th><th>التأصيل لأصول التخريج</th></tr><tr><td><b>المؤلف</b></td><td>ابن حجر العسقلاني</td><td>الشيخ بكر بن عبد الله أبو زيد</td></tr><tr><td><b>الموضوع</b></td><td>تطبيقي: تخريج أحاديث «الأذكار» للنووي</td><td>نظري: أصول التخريج وقواعد الجرح والتعديل</td></tr></table>`,
+`<p class="big">دواعي التخريج الموسّع 🔎</p><ol class="steps"><li><b>تقوية الحديث الضعيف</b> بجمع متابعاته وشواهده.</li><li><b>الكشف عن علل الحديث</b> واختلاف الرواة فيه.</li></ol><p style="color:var(--mute)">(وثالث احتياط: معرفة زيادات الألفاظ واختلاف المتون.)</p>`,
+`<p class="big">هل يلزم نقل أقوال الأئمة؟ 🤔</p><p><b>لا يلزم</b> المخرّج دراسة الإسناد والحكم عليه بنفسه، لأنه خارج عن ماهية التخريج. <b>لكن ينبغي</b> له نقل أقوال النقاد وأصحاب المصادر في درجة الحديث وعلله، كما فعل الزيلعي والعراقي وابن حجر.</p><div class="tip b"><b>مكانها 📍</b>عقب تخريج الحديث من المصدر مباشرة، أو بعد ذكر اختلاف ألفاظ المتون. مثل: أخرجه الترمذي… وقال: «هذا حديث حسن صحيح».</div>`,
+`<p class="big">من مظانّ المصادر الفرعية 🗺️</p><ol class="steps"><li><b>كتب شروح الحديث:</b> «فتح الباري» لابن حجر، «أعلام الحديث» للخطابي.</li><li><b>كتب الزوائد والأطراف والجوامع:</b> «مجمع الزوائد» للهيثمي، «تحفة الأشراف» للمزي، «جامع الأصول» لابن الأثير.</li></ol>`],
+qs:[{t:"mc",q:"هل يلزم المخرّج الحكم على الحديث بنفسه؟",a:["نعم دائماً","لا، لكن ينبغي نقل أقوال النقاد","لا ينقل شيئاً"],c:1,w:"الحكم خارج عن ماهية التخريج، لكن ينبغي نقل أقوال الأئمة."},
+{t:"mc",q:"من دواعي التخريج الموسّع:",a:["تقوية الحديث الضعيف","تسهيل الحفظ","اختصار الأسانيد"],c:0,w:"نجمع المتابعات والشواهد لتقويته."},
+{t:"mc",q:"نحتاج للشواهد والمتابعات:",a:["لتقوية الحديث","لجمع الأسانيد فقط","للوقوف على المصادر الفرعية"],c:0,w:"الضعيف يتقوّى بتعدد الطرق."},
+{t:"mc",q:"«تحفة الأشراف» للمزي من كتب:",a:["الشروح","الأطراف","المسانيد"],c:1,w:"كتب الأطراف من مظانّ المصادر الفرعية."},
+{t:"mc",q:"كتب الجوامع (مثل جامع الأصول) من المصادر:",a:["الأصلية","الفرعية","المتأخرة"],c:1,w:"تجمع من كتب غيرها بلا أسانيد خاصة."},
+{t:"mc",q:"الكتب المؤلفة في شروح الأحاديث مصدر:",a:["أصلي","فرعي","متأخر"],c:1,w:"مثل فتح الباري."},
+{t:"mc",q:"من فوائد التخريج «الوقوف على فقه الحديث» من خلال:",a:["سياق المتون","تبويبات المحدّثين","حكاية مذاهب العلماء"],c:1,w:"اسم الباب يكشف فقه المحدّث."},
+{t:"mc",q:"«معرفة درجة الحديث» من خلال:",a:["وجوده في الصحيحين","وجوده في المصادر الفرعية","حكاية مذاهب العلماء"],c:0,w:"ما في الصحيحين صحيح."}]},
+{u:3,i:"🏆",t:"التحدّي النهائي",final:1,cards:[`<div class="emoji">🏆</div><p class="big">١٢ سؤال عشوائي من كل الدروس</p><p style="text-align:center">عندك ٥ قلوب ❤️. الخطأ يرجع لك آخر الدرس. يلا يا بطلة!</p>`],qs:[]}
+];
+
+/* ===== الحفظ ===== */
+let S={xp:0,done:{},streak:0,last:""};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('takhrij')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('takhrij',JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function hud(){$('#streak').textContent=ar(S.streak);$('#xp').textContent=ar(S.xp);$('#crowns').textContent=ar(Object.keys(S.done).length)}
+
+/* ===== الخريطة ===== */
+function map(){
+ const nxt=L.findIndex((l,i)=>!S.done[i]);let h='';
+ U.forEach((u,ui)=>{
+  h+=`<div class="unitb"><div style="background:${u.c}">${u.n}<small>${u.s}</small></div></div><div class="path">`;
+  L.forEach((l,i)=>{if(l.u!==ui)return;const off=Math.round(Math.sin(i*1.1)*70);
+   h+=`<button class="node ${S.done[i]?'done':''} ${i===nxt?'next':''}" data-l="${i}" style="--c:${u.c};--cd:${u.d};transform:translateX(${off}px)"><i>${S.done[i]?'👑':l.i}</i><span class="lbl">${l.t}</span></button>`});
+  h+='</div>'});
+ $('#map').innerHTML=h;
+ $$('.node').forEach(b=>b.addEventListener('click',()=>start(+b.dataset.l)));
+ hud();
+ const n=Object.keys(S.done).length;$('#hello').textContent=n===0?'هلا! أنا «سَنَد» 🌱 بنتعلّم التخريج خطوة خطوة. اضغطي على أول دائرة وابدئي.':n>=L.length?'خلّصتي كل الدروس! 🏆 إنتِ جاهزة للاختبار. راجعي البطاقات قبله.':`ممتاز! خلّصتي ${ar(n)} من ${ar(L.length)} دروس. كمّلي الدائرة اللي تنبض 💪`;
+}
+
+/* ===== محرك الدرس ===== */
+let cur,queue,pos,hearts,total,doneSteps,sel,phase,gained,mist;
+const ov=$('#lesson'),body=$('#body'),go=$('#go'),fb=$('#fb'),foot=$('#foot');
+function start(i){
+ cur=i;const l=L[i];let qs=l.qs;
+ if(l.final)qs=shuf(L.filter(x=>!x.final).flatMap(x=>x.qs)).slice(0,12);
+ queue=[...l.cards.map(h=>({k:'card',h})),...qs.map(q=>({k:'q',q}))];
+ pos=0;hearts=5;total=queue.length;doneSteps=0;gained=0;mist=0;
+ ov.classList.add('on');document.body.style.overflow='hidden';render();
+}
+function closeL(){ov.classList.remove('on');document.body.style.overflow='';map()}
+$('#close').addEventListener('click',closeL);
+function prog(){$('#lp').style.width=(doneSteps/total*100)+'%';$('#hearts').textContent='❤️ '+ar(hearts)}
+function render(){
+ prog();foot.className='ovf';fb.innerHTML='';sel=null;body.parentElement.scrollTop=0;
+ const it=queue[pos];
+ if(it.k==='card'){phase='card';body.innerHTML=`<div class="card">${it.h}</div>`;go.textContent='متابعة';go.disabled=false;go.className='btn';initGrow();return}
+ phase='q';const q=it.q;go.textContent='تحقّق';go.disabled=true;go.className='btn';
+ if(q.t==='mc'||q.t==='fill'){
+  const order=shuf(q.a.map((a,j)=>j));
+  body.innerHTML=`<p class="qt">${q.t==='fill'?q.q.replace('___','<span class="blank" id="bl">؟</span>'):q.q}</p><div class="opts">${order.map((j,n)=>`<button class="opt" data-j="${j}"><em>${ar(n+1)}</em>${q.a[j]}</button>`).join('')}</div>`;
+  $$('.opt').forEach(b=>b.addEventListener('click',()=>{if(phase!=='q')return;$$('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.j;if($('#bl'))$('#bl').textContent=q.a[sel];go.disabled=false}));
+ }else if(q.t==='order'){
+  sel=[];const bank=shuf(q.items.map((x,j)=>j));
+  body.innerHTML=`<p class="qt">${q.q}</p><div class="ansline" id="al"></div><div class="bank">${bank.map(j=>`<button class="tile" data-j="${j}">${q.items[j]}</button>`).join('')}</div>`;
+  const al=$('#al');
+  $$('.bank .tile').forEach(b=>b.addEventListener('click',()=>{if(phase!=='q'||b.classList.contains('used'))return;b.classList.add('used');sel.push(+b.dataset.j);
+   const t=document.createElement('button');t.className='tile';t.textContent=b.textContent;t.addEventListener('click',()=>{if(phase!=='q')return;sel.splice(sel.indexOf(+b.dataset.j),1);t.remove();b.classList.remove('used');go.disabled=sel.length!==q.items.length});al.appendChild(t);go.disabled=sel.length!==q.items.length}));
+ }else if(q.t==='tree'){
+  body.innerHTML=`<p class="qt">👆 ${q.q}</p><div class="fig"><svg id="tq" viewBox="0 0 480 470"></svg></div>`;
+  const svg=$('#tq'),paint=()=>{drawTree(svg,q.k,3,{star:false,click:true,sel});svg.querySelectorAll('.tnode').forEach(g=>{const f=()=>{if(phase!=='q')return;sel=g.dataset.id;go.disabled=false;paint()};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})})};paint();
+ }
+}
+function check(){
+ const q=queue[pos].q;let ok;
+ if(q.t==='order')ok=sel.every((v,i)=>v===i);else if(q.t==='tree')ok=sel===q.c;else ok=sel===q.c;
+ phase='fb';
+ if(q.t==='mc'||q.t==='fill'){$$('.opt').forEach(b=>{const j=+b.dataset.j;if(j===q.c)b.classList.add('good');else if(j===sel)b.classList.add('bad')})}
+ if(q.t==='tree'){const m={};m[q.c]='var(--g)';if(!ok)m[sel]='var(--r)';drawTree($('#tq'),q.k,3,{star:false,mark:m})}
+ const right=q.t==='order'?q.items.join(' ← '):q.t==='tree'?T[q.k].n.find(n=>n[0]===q.c)[1]:q.a[q.c];
+ if(ok){doneSteps++;gained+=10;foot.className='ovf ok';fb.innerHTML=`<div class="fbt">${shuf(['ممتاز! 🎉','أحسنتِ! 🌟','صح عليك! 💚','رائعة! ✨'])[0]}</div><div class="fbw">${q.w}</div>`;go.className='btn'}
+ else{hearts--;mist++;queue.push(queue[pos]);total++;foot.className='ovf no';fb.innerHTML=`<div class="fbt">الجواب الصحيح:</div><div class="fbw"><b>${right}</b><br>${q.w}</div>`;go.className='btn red'}
+ prog();go.textContent='متابعة';go.disabled=false;
+}
+go.addEventListener('click',()=>{
+ if(phase==='q')return check();
+ if(phase==='card')doneSteps++;
+ if(phase==='end'){closeL();return}
+ if(phase==='lost'){start(cur);return}
+ if(hearts<=0){phase='lost';prog();foot.className='ovf';fb.innerHTML='';body.innerHTML=`<div class="emoji">💔</div><p class="big">خلصت القلوب!</p><p style="text-align:center">عادي جداً، الغلط جزء من التعلّم. ارجعي للدرس وبتلاحظين إنك صرتِ أحسن.</p>`;go.textContent='أعيد الدرس';go.className='btn';return}
+ pos++;if(pos<queue.length)render();else finish();
+});
+function finish(){
+ phase='end';doneSteps=total;prog();
+ const t=today();if(S.last!==t){const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();S.streak=S.last===ys?S.streak+1:1;S.last=t}
+ const bonus=mist===0?20:0;S.xp+=gained+bonus;S.done[cur]=1;save();
+ const qn=queue.filter(x=>x.k==='q').length-mist;
+ body.innerHTML=`<div class="emoji">🎉</div><p class="big">خلّصتي الدرس!</p><div class="two" style="text-align:center"><div style="border-color:var(--y)"><b style="color:#e0a800">⭐ نقاط</b><br><span style="font-size:28px;font-weight:800">+${ar(gained+bonus)}</span></div><div style="border-color:var(--g)"><b style="color:var(--gd)">🎯 الدقة</b><br><span style="font-size:28px;font-weight:800">${ar(qn?Math.round((qn)/(qn+mist)*100):100)}٪</span></div></div>${bonus?'<p style="text-align:center;font-weight:800;color:var(--gd)">بدون ولا غلطة! +٢٠ مكافأة 🏅</p>':''}`;
+ fb.innerHTML='';foot.className='ovf';go.textContent='كمّلي';go.className='btn';
+ const cs=['#58cc02','#1cb0f6','#ff9600','#ce82ff','#ff4b4b','#ffc800'];
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<40;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=cs[i%6];c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3000)}
+}
+function initGrow(){
+ const svg=body.querySelector('.grow');if(!svg)return;let k='B',st=0;const say=body.querySelector('.say');
+ const d=()=>{drawTree(svg,k,st);say.textContent=T[k].say[st]};
+ body.querySelector('[data-gn]').addEventListener('click',()=>{if(st<4){st++;d()}});
+ body.querySelector('[data-gr]').addEventListener('click',()=>{st=0;d()});
+ body.querySelectorAll('[data-tk]').forEach(b=>b.addEventListener('click',()=>{k=b.dataset.tk;st=0;body.querySelectorAll('[data-tk]').forEach(x=>x.className='btn'+(x===b?'':' ghost'));d()}));
+ d();
+}
+
+/* ===== البطاقات والنماذج ===== */
+function sheet(title,html){
+ queue=[];phase='end';ov.classList.add('on');document.body.style.overflow='hidden';
+ $('#lp').style.width='100%';$('#hearts').textContent='';foot.className='ovf';fb.innerHTML='';go.textContent='رجوع للدروس';go.className='btn';
+ body.innerHTML=`<h2>${title}</h2>${html}`;body.parentElement.scrollTop=0;
+}
+$('#openCards').addEventListener('click',()=>sheet('📇 بطاقات المراجعة',L.filter(l=>!l.final).flatMap(l=>l.qs.filter(q=>q.t!=='tree').map(q=>`<details class="fc"><summary>${q.q.replace('___','…')}</summary><div><b>${q.t==='order'?q.items.join(' ← '):q.a[q.c]}</b><br>${q.w}</div></details>`)).join('')));
+$('#openModels').addEventListener('click',()=>sheet('📝 نماذج الأجوبة',`<h3>حديث أبي بكر: «اللهم إني ظلمت نفسي»</h3><div class="fig"><svg id="s1" viewBox="0 0 480 470"></svg></div><p><b>المدار:</b> يزيد بن أبي حبيب.</p><p class="model">${MB}</p><h3>حديث ابن أبي أوفى: «اللهم منزل الكتاب»</h3><div class="fig"><svg id="s2" viewBox="0 0 480 470"></svg></div><p><b>المدار العام:</b> عبد الله بن أبي أوفى، ومدار أربعة طرق: إسماعيل بن أبي خالد.</p><p class="model">${MA}</p><h3>🗺️ خطة السؤال في ٥ خطوات</h3><ol class="steps"><li>لكل حديث: الرقم، المصنّف، ج/ص، الكتاب والباب.</li><li>ارسمي الشجرة: الصحابي فوق والمصنّفون تحت.</li><li>من تحت لفوق: أول التقاء لكل الأغصان = المدار ★</li><li>رتّبي: البخاري، مسلم، أبو داود، الترمذي، النسائي، ابن ماجه.</li><li>عبّي القالب: أخرجه… من طريق… كلهم عن المدار… به + الزيادات + حكم الترمذي.</li></ol>`)||(drawTree($('#s1'),'B',4),drawTree($('#s2'),'A',4)));
+
+map();
+}
+</script>
+</body>
+</html>
